@@ -50,22 +50,22 @@
   <div class="wrap">
     <div class="setup" id="setup"></div>
     <div class="punchline" id="punchline"></div>
-    <button id="btn" onclick="handleBtn()">tap for punchline</button>
+    <button id="btn" onclick="handleBtn()">tap here!!!</button>
   </div>
 
   <script>
-    // -----------------------------------------------
-    // ADD OR EDIT YOUR JOKES HERE
-    // Each joke has a "s" (setup) and "p" (punchline)
-    // -----------------------------------------------
     const jokes = [
       { s: "Why don't scientists trust atoms?",        p: "Because they make up everything!" },
       { s: "Why did the scarecrow win an award?",      p: "Because he was outstanding in his field!" },
       { s: "I'm reading a book about anti-gravity.",   p: "It's impossible to put down!" },
       { s: "Did you hear about the claustrophobic astronaut?", p: "He just needed a little space." },
-      { s: "Why can't you give Elsa a balloon?",       p: "Because she'll let it go." },
+      { s: "A pirate walks into a bar with a paper towel on his head. The bartender says, \"What's with the paper towel?\"", p: "The pirate says, \"Arrr! I've got a Bounty on me head!\"" },
+      { s: "Why don't spies fart in bed?",                          p: "Because it would blow their cover." },
+      { s: "Why do you never see elephants hiding in trees?",       p: "Because they're so good at it." },
+      { s: "Commissar! Commissar! The troops are revolting!",       p: "\"Well, you're pretty repulsive yourself.\"" },
+      { s: "What did the Buffalo say to his little boy when he dropped him off at school?", p: "Bison." },
+      { s: "I'm reading a book on the history of glue.",            p: "Can't put it down." },
     ];
-    // -----------------------------------------------
 
     let current = -1;
     let revealed = false;
@@ -73,7 +73,7 @@
     function loadJoke() {
       revealed = false;
       document.getElementById('punchline').style.display = 'none';
-      document.getElementById('btn').textContent = 'tap for punchline';
+      document.getElementById('btn').textContent = 'tap here!!!';
 
       let next;
       do { next = Math.floor(Math.random() * jokes.length); } while (next === current && jokes.length > 1);
@@ -88,7 +88,7 @@
         loadJoke();
       } else {
         document.getElementById('punchline').style.display = 'block';
-        document.getElementById('btn').textContent = 'another one';
+        document.getElementById('btn').textContent = 'another one?';
         revealed = true;
       }
     }
