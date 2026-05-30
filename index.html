@@ -44,6 +44,11 @@
       cursor: pointer;
       color: #fff;
     }
+    .bye {
+      display: none;
+      font-size: 28px;
+      color: #111;
+    }
   </style>
 </head>
 <body>
@@ -51,6 +56,7 @@
     <div class="setup" id="setup"></div>
     <div class="punchline" id="punchline"></div>
     <button id="btn" onclick="handleBtn()">tap here!!!</button>
+    <div class="bye" id="bye">bye bye :&#41;</div>
   </div>
 
   <script>
@@ -113,14 +119,17 @@
     }
 
     function handleBtn() {
-      if (revealed) {
-        loadJoke();
-      } else {
+      if (!revealed) {
         document.getElementById('punchline').style.display = 'block';
-        document.getElementById('btn').textContent = 'another one?';
+        document.getElementById('btn').textContent = 'ok bye';
         revealed = true;
-      }
-    }
+      } else {
+        document.getElementById('setup').style.display = 'none';
+        document.getElementById('punchline').style.display = 'none';
+        document.getElementById('btn').style.display = 'none';
+        document.getElementById('bye').style.display = 'block';
+   }
+}
 
     loadJoke();
   </script>
