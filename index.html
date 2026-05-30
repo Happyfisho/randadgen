@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dad Joke</title>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <title>dad jokes lol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body {
       margin: 0;
@@ -12,94 +12,79 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f5f0e8;
-      font-family: 'Caveat', cursive;
+      background: #fff;
+      font-family: 'Comic Neue', cursive;
     }
-
     .wrap {
       max-width: 340px;
       width: 90%;
       text-align: center;
     }
-
     .setup {
-      font-size: 28px;
-      color: #222;
-      line-height: 1.4;
-      margin-bottom: 32px;
+      font-size: 24px;
+      color: #111;
+      line-height: 1.5;
+      margin-bottom: 28px;
     }
-
     .punchline {
-      font-size: 30px;
+      font-size: 24px;
       font-weight: 700;
-      color: #222;
-      line-height: 1.4;
-      margin-bottom: 32px;
+      color: #111;
+      line-height: 1.5;
+      margin-bottom: 28px;
       display: none;
     }
-
     button {
-      background: none;
-      border: 2px solid #222;
-      border-radius: 6px;
-      font-family: 'Caveat', cursive;
-      font-size: 22px;
-      padding: 8px 24px;
+      background: #111;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Comic Neue', cursive;
+      font-size: 18px;
+      padding: 8px 20px;
       cursor: pointer;
-      color: #222;
+      color: #fff;
     }
-
-    button:hover { background: #222; color: #f5f0e8; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="setup" id="setup">loading...</div>
+    <div class="setup" id="setup"></div>
     <div class="punchline" id="punchline"></div>
     <button id="btn" onclick="handleBtn()">tap for punchline</button>
   </div>
 
   <script>
-    let hasPunchline = false;
+    // -----------------------------------------------
+    // ADD OR EDIT YOUR JOKES HERE
+    // Each joke has a "s" (setup) and "p" (punchline)
+    // -----------------------------------------------
+    const jokes = [
+      { s: "Why don't scientists trust atoms?",        p: "Because they make up everything!" },
+      { s: "Why did the scarecrow win an award?",      p: "Because he was outstanding in his field!" },
+      { s: "I'm reading a book about anti-gravity.",   p: "It's impossible to put down!" },
+      { s: "Did you hear about the claustrophobic astronaut?", p: "He just needed a little space." },
+      { s: "Why can't you give Elsa a balloon?",       p: "Because she'll let it go." },
+    ];
+    // -----------------------------------------------
+
+    let current = -1;
     let revealed = false;
 
-    const fallback = [
-      { s: "Why don't scientists trust atoms?", p: "Because they make up everything!" },
-      { s: "Why did the scarecrow win an award?", p: "Because he was outstanding in his field!" },
-      { s: "I'm reading a book about anti-gravity.", p: "It's impossible to put down!" },
-      { s: "Did you hear about the claustrophobic astronaut?", p: "He just needed a little space." },
-    ];
-
-    async function loadJoke() {
+    function loadJoke() {
       revealed = false;
       document.getElementById('punchline').style.display = 'none';
       document.getElementById('btn').textContent = 'tap for punchline';
-      document.getElementById('setup').textContent = '...';
 
-      try {
-        const res = await fetch('https://icanhazdadjoke.com/', { headers: { Accept: 'application/json' } });
-        const data = await res.json();
-        const joke = data.joke;
-        const qIdx = joke.indexOf('?');
-        if (qIdx !== -1 && qIdx < joke.length - 2) {
-          document.getElementById('setup').textContent = joke.slice(0, qIdx + 1);
-          document.getElementById('punchline').textContent = joke.slice(qIdx + 1).trim();
-          hasPunchline = true;
-        } else {
-          document.getElementById('setup').textContent = joke;
-          hasPunchline = false;
-          document.getElementById('btn').textContent = 'another one';
-        }
-      } catch {
-        const f = fallback[Math.floor(Math.random() * fallback.length)];
-        document.getElementById('setup').textContent = f.s;
-        document.getElementById('punchline').textContent = f.p;
-        hasPunchline = true;
-      }
+      let next;
+      do { next = Math.floor(Math.random() * jokes.length); } while (next === current && jokes.length > 1);
+      current = next;
+
+      document.getElementById('setup').textContent = jokes[current].s;
+      document.getElementById('punchline').textContent = jokes[current].p;
     }
 
     function handleBtn() {
-      if (!hasPunchline || revealed) {
+      if (revealed) {
         loadJoke();
       } else {
         document.getElementById('punchline').style.display = 'block';
